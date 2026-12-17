@@ -1,3 +1,4 @@
+import Maintenance from "./Maintenance";
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { QRCodeSVG } from "qrcode.react";
@@ -113,7 +114,16 @@ function App() {
     [gallery, show] = useState(false);
   const [interlude, setInterlude] = useState(false);
   const [focus, setFocus] = useState<Destination>(null);
+  const [retry, setRetry] = useState(0);
   const [globeAvailable, setGlobeAvailable] = useState(true);
+  useEffect(() => {
+    if (globeAvailable || retry) return;
+    const timer = setTimeout(() => {
+      setRetry(1);
+      setGlobeAvailable(true);
+    }, 5000);
+    return () => clearTimeout(timer);
+  }, [globeAvailable, retry]);
   const go = (v: View, destination: Destination = null) => {
     setInterlude(false);
     setFocus(destination);
@@ -213,6 +223,7 @@ function App() {
       inert={!globeVisible}
     >
       <Globe
+        key={retry}
         mode={interlude ? "rotate" : globeVisible ? "explore" : "hidden"}
         focus={interlude ? slides[(slide + 1) % slides.length] : focus}
         departure={interlude ? slides[slide] : null}
@@ -474,4 +485,9 @@ function App() {
     </main>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(
+  <>
+    <App />
+    <Maintenance />
+  </>,
+);

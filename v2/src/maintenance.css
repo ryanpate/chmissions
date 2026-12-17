@@ -1,0 +1,84 @@
+.maintenance {
+  width: 56rem;
+  max-height: 94vh;
+  padding: 2rem;
+  border: 0.1rem solid #60858b;
+  border-radius: 1.8rem;
+  background: #092e36;
+  color: white;
+  font-size: 1.4rem;
+  box-shadow: 0 1rem 4rem #0006;
+}
+.maintenance::backdrop {
+  background: #00141b77;
+}
+.maintenance header,
+.maintenance footer,
+.readings,
+.modes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.maintenance header,
+.maintenance footer {
+  position: static;
+  width: auto;
+  padding: 0;
+  background: none;
+}
+.maintenance header button {
+  width: 4.4rem;
+  padding: 0;
+}
+.maintenance h2 {
+  font-size: 2.5rem;
+  margin: 0;
+  color: white;
+}
+.maintenance p {
+  margin: 1.25rem 0;
+  color: #c9e0df;
+  overflow-wrap: anywhere;
+}
+.readings {
+  margin-top: 1.4rem;
+  padding: 1.2rem 1.6rem;
+  border-radius: 1rem;
+  background: #16434b;
+  color: var(--mint);
+}
+.readings strong {
+  display: block;
+  color: white;
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+.modes button {
+  position: relative;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 1.35rem;
+  padding: 1.6rem 0.1rem 1rem;
+  border-radius: 1rem;
+}
+.modes button[aria-pressed="true"] {
+  color: var(--sea);
+  background: var(--mint);
+}
+.modes svg {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.45rem;
+  width: 1.3rem;
+  height: 1.3rem;
+}
+.modes small {
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+.maintenance footer {
+  justify-content: flex-end;
+}
