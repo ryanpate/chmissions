@@ -1,3 +1,4 @@
+import { monitor } from "./performance";
 import { useEffect, useRef, useState } from "react";
 import labels from "./streets.json";
 import type { Destination } from "./data";
@@ -52,6 +53,7 @@ export default function Globe({
   select: (items: Partner[]) => void;
   browse: () => void;
 }) {
+  const metrics = useRef<ReturnType<typeof monitor> | null>(null);
   const target = useRef<HTMLDivElement>(null),
     viewer = useRef<any>(null);
   const [failed, fail] = useState(false),
@@ -78,6 +80,7 @@ export default function Globe({
     const map = viewer.current;
     const C = window.Cesium;
     const { camera, scene } = map;
+    metrics.current?.show(mode !== "hidden");
     map.useDefaultRenderLoop = mode !== "hidden";
     const previous = previousMode.current;
     previousMode.current = mode;
@@ -223,7 +226,7 @@ export default function Globe({
           showRenderLoopErrors: false,
         });
         viewer.current = map;
-        map.resolutionScale = 0.75;
+        metrics.current = monitor(map);
         const { scene, camera } = map;
         map.clock.currentTime = C.JulianDate.now();
         map.clock.shouldAnimate = true;
@@ -251,7 +254,6 @@ export default function Globe({
           }),
         );
         streets.alpha = 0;
-        scene.globe.maximumScreenSpaceError = 1.25;
         scene.backgroundColor = C.Color.fromCssColorString("#04171e");
         scene.renderError.addEventListener(() => fail(true));
         map.canvas.addEventListener("webglcontextlost", () => fail(true));
@@ -412,6 +414,7 @@ export default function Globe({
 
       const map = viewer.current;
       if (map) {
+        metrics.current?.dispose();
         map.destroy();
         viewer.current = null;
       }

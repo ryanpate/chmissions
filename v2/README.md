@@ -37,3 +37,11 @@ At city zoom each visible Springfield pin lists its partners by name. Tap a name
 ## Touchscreen recovery
 
 On the hosted V2 page, hold the upper left corner for five seconds or press F8, then confirm to open /classic/ on this device. Return to the root URL to retry V2. The switch is local to that browser tab. For a site-wide rollback, restore the last V1 deploy on Netlify and lock publishing until the Git change is reverted or fixed. A running V2 tab checks for the old site every minute. If the browser is frozen, restart it.
+
+## Adaptive globe and maintenance
+
+Press F9 or tap the top center five times within three seconds. The panel displays the graphics renderer (when available), globe pixel dimensions and motion FPS. Leave it open on the welcome screen to watch a flight. A dash means the globe is idle, hidden or collecting a sample. The panel closes after 90 seconds without input. Done, Escape or F9 closes it immediately.
+
+Auto targets 30 FPS. On a 4K display it starts motion at 1920 × 1080, drops to 1440 × 810 below 24 FPS over a 1.2 second sample, and returns to 1080p after three consecutive samples at 28 FPS or better. At rest it uses 2880 × 1620. Text, pins, controls and photos keep their original layout and resolution. High, Balanced, Performance and Low lock the globe at 75%, 60%, 50% and 37.5% respectively. Settings are local to this browser and site. Preview choices do not carry over to production.
+
+After a WebGL failure, the app makes one retry after five seconds per page load. If the failure persists, use the directory or the original site. F8 and the upper-left recovery hold are unchanged. Run the quality tests from v2 with Node 22.12 or newer using `node --experimental-strip-types --test tests/performance.mjs`.
