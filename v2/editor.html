@@ -1,0 +1,153 @@
+<!doctype html><meta charset="utf-8" /><title>Cherry Hills • Edit V2</title>
+<style>
+  body {
+    font: 17px/1.4 system-ui;
+    max-width: 680px;
+    margin: 40px auto;
+    padding: 0 24px;
+    background: #0b3038;
+    color: white;
+  }
+  input:not([type="checkbox"]),
+  select,
+  textarea,
+  button {
+    display: block;
+    padding: 10px;
+    margin: 6px 0 18px;
+    border: none;
+    border-radius: 6px;
+    font: inherit;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  button {
+    background: #ffda86;
+    color: #0b3038;
+    cursor: pointer;
+  }
+  label {
+    display: block;
+  }
+  output {
+    color: #ffda86;
+  }
+</style>
+<h1>Cherry Hills Missions · V2</h1>
+<p>
+  Local editing only. Use approved public wording and photos. Test long
+  headlines and profiles on the kiosk before use.
+</p>
+<label>Partner<select id="partner"></select></label>
+<details>
+  <summary>Review saved church profile</summary>
+  <p id="source"></p>
+</details>
+<form>
+  <label
+    ><input type="checkbox" name="weekly" /> Feature this partner first</label
+  ><br />
+  <label
+    >Welcome question (optional, otherwise the partner name appears)<input
+      name="question"
+      maxlength="76"
+  /></label>
+  <label
+    >Partner story<textarea
+      name="story"
+      rows="4"
+      maxlength="245"
+      required
+    ></textarea>
+  </label>
+  <label
+    >Ways to serve<textarea name="help" rows="2" maxlength="135"></textarea>
+  </label>
+  <label
+    >Approved prayer request<textarea
+      name="prayer"
+      rows="2"
+      maxlength="135"
+    ></textarea>
+  </label>
+  <label
+    >Photo to add<input
+      name="upload"
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+  /></label>
+  <label
+    ><input name="portrait" type="checkbox" /> Replace the partner portrait
+    instead of adding a trip photo</label
+  >
+  <label>Trip photo caption<input name="caption" maxlength="85" /></label>
+  <div id="album"></div>
+  <button>Save changes in V2</button><output></output>
+</form>
+<script type="module">
+  const form = document.querySelector("form"),
+    f = form.elements,
+    menu = document.querySelector("#partner"),
+    status = document.querySelector("output");
+  let data;
+  async function load() {
+    data = await fetch("/data").then((r) => r.json());
+    if (!menu.length)
+      data.missions.forEach((m) =>
+        menu.add(new Option(m.name, m.localFile.slice(0, -5))),
+      );
+    display();
+  }
+  function display() {
+    form.reset();
+    const m = data.missions[menu.selectedIndex],
+      s = data.stories[menu.value];
+    document.querySelector("#source").textContent =
+      data.source[menu.selectedIndex] || "No profile text supplied.";
+    f.weekly.checked = data.featured.name === m.name;
+    for (const k of ["story", "question", "help", "prayer"])
+      f[k].value = s[k] || "";
+    const album = document.querySelector("#album");
+    album.replaceChildren();
+    for (const p of data.photos.collections.find((c) => c.mission === m.name)
+      ?.photos || []) {
+      const label = document.createElement("label"),
+        box = document.createElement("input");
+      box.type = "checkbox";
+      box.name = "remove";
+      box.value = p.file;
+      label.append(box, " Remove from gallery · " + (p.caption || p.file));
+      album.append(label);
+    }
+  }
+  menu.onchange = () => {
+    display();
+    status.value = "";
+  };
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const body = new FormData(form),
+      file = f.upload.files[0];
+    const image = file
+      ? await new Promise((resolve) => {
+          const r = new FileReader();
+          r.onload = () => resolve(r.result);
+          r.readAsDataURL(file);
+        })
+      : null;
+    const response = await fetch("/save", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...Object.fromEntries(body),
+        remove: body.getAll("remove"),
+        id: menu.value,
+        image,
+      }),
+    });
+    const message = await response.text();
+    if (response.ok) await load();
+    status.value = message;
+  };
+  await load();
+</script>

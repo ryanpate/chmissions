@@ -1,0 +1,100 @@
+{
+  "the-james-project": {
+    "question": "Who helps foster families right here in Springfield?",
+    "story": "The James Project provides homes and support for foster families in Sangamon County. Cherry Hills has helped host a Christmas party for local foster families.",
+    "help": "Sort and deliver clothes, tutor a student, prepare a meal or help with yardwork.",
+    "interests": ["Meals", "Mentoring", "Hands-on"]
+  },
+  "refuge-ranch": {
+    "question": "What can a rescued horse teach a child?",
+    "story": "At Refuge Ranch, children and families spend time with horses that have experienced neglect. Caring for one another gives both the children and the horses a chance to heal.",
+    "help": "Mentor a child, help in the garden, clean stalls or join a maintenance day.",
+    "interests": ["Mentoring", "Hands-on"]
+  },
+  "nate-and-insa-brewer": {
+    "question": "How does a new church take root in Vienna?",
+    "story": "Nate and Insa mentor people, help start churches and train ministry leaders. Nate founded Fivefold Training to equip individuals and teams."
+  },
+  "el-roi-haiti": {
+    "question": "What happens beyond the classroom at El Roi?",
+    "story": "At El Roi Academy in Haiti, students come to school for lessons and meals. The campus also includes a church."
+  },
+  "enos-elementary-school": {
+    "question": "Could you mentor a student in Springfield?",
+    "story": "Enos Elementary serves children from prekindergarten through fifth grade. Teachers and volunteers help students build skills throughout the school day.",
+    "help": "Mentor a student, lend a hand in the library or help thank teachers.",
+    "interests": ["Mentoring", "Hands-on"]
+  },
+  "first-step-womens-center": {
+    "story": "First Step Women’s Center supports women facing an unplanned pregnancy. The center offers pregnancy testing, ultrasounds and a chance to discuss options."
+  },
+  "washington-street-mission": {
+    "story": "Washington Street Mission welcomes people in Springfield, including neighbors experiencing homelessness, for practical help and spiritual support.",
+    "help": "Join coffee hour or help in the clothing shop, children’s program or worship team.",
+    "interests": ["Hands-on", "Children"]
+  },
+  "st--johns-breadline": {
+    "story": "St. John’s Breadline serves hot meals in Springfield and gives neighbors a welcoming place to sit down and eat."
+  },
+  "contact-ministries": {
+    "story": "Contact Ministries offers emergency and transitional shelter for women and children in Springfield. Families also receive food, clothing and life skills training.",
+    "help": "Provide meals, care for children, sort clothes or help with special events.",
+    "interests": ["Meals", "Children", "Hands-on"]
+  },
+  "powerlight-fest": {
+    "story": "Powerlight Fest is one of our local mission partners in Springfield."
+  },
+  "fellowship-of-christian-athletes": {
+    "story": "Fellowship of Christian Athletes connects coaches and athletes through school groups, camps and community ministry.",
+    "help": "Support a local high school campus by providing meals for students.",
+    "interests": ["Meals"]
+  },
+  "matt-and-nadia-lohse": {
+    "story": "Through the National School Project, Matt and Nadia coach middle and high school students who lead Christian clubs and organize outreach on campus."
+  },
+  "tj---emily-lemons": {
+    "story": "TJ and Emily work with Cru to help college students grow in their faith and share it with others."
+  },
+  "bryan---jonell-mckenzie": {
+    "story": "Bryan and Jonell’s work with FCA Football helps coaches share their faith with the athletes they lead."
+  },
+  "bill---sandi-graf": {
+    "story": "At Rio Grande Bible Ministries, Bill oversees maintenance and helps coordinate summer mission teams in the Rio Grande Valley."
+  },
+  "amigos-en-cristo": {
+    "story": "Amigos en Cristo supports families in Juárez, Mexico, and helps educate future Christian leaders."
+  },
+  "greg---vicki-syverson": {
+    "story": "Greg and Vicki help start churches in Mexico. They develop local leaders and teach people how to share their faith."
+  },
+  "steve---rhonda-ashworth": {
+    "story": "Steve and Rhonda serve in the Netherlands. Steve helps lead Youth With A Mission’s work across the country, including The Send Netherlands."
+  },
+  "john---debbie-coats": {
+    "story": "John and Debbie support local ministry leaders who work with churches and foundations serving ethnic minority communities."
+  },
+  "scott---tan-coats": {
+    "story": "Scott and Tan work alongside local ministry leaders in Thailand and Myanmar, with a special interest in communities in eastern Shan State."
+  },
+  "jeff---annie-dieselberg": {
+    "story": "Annie founded NightLight International to help people affected by trafficking and exploitation. Jeff serves as NightLight’s spiritual director and co-pastors a church in Bangkok."
+  },
+  "craig---allison-fowler": {
+    "story": "Craig and Allison train local leaders in Ethiopia and work with them to start churches."
+  },
+  "scott---cindy-nelsen": {
+    "story": "Scott and Cindy support clinic and training programs in the Philippines through remote consulting, visits and administrative help."
+  },
+  "paul---queenie-rollet": {
+    "story": "Paul and Queenie serve with Companion With the Poor. They help start churches in urban communities experiencing poverty in the Philippines."
+  },
+  "ray---susan-stensgard": {
+    "story": "Ray and Susan stay connected with communities in Belgium, France, Luxembourg and the Netherlands through visits and video calls."
+  },
+  "matt---heather": {
+    "story": "Matt and Heather run a business in Southeast Asia that works to reduce poverty and employs young people."
+  },
+  "melody-and-saleh-nassor": {
+    "story": "Melody and Saleh serve in East Africa. Visit their Cherry Hills profile to learn how to connect with them."
+  }
+}

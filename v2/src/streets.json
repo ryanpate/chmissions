@@ -1,0 +1,104 @@
+[
+  {
+    "lng": -89.675,
+    "lat": 39.7869,
+    "text": "S Grand Ave",
+    "angle": 0
+  },
+  {
+    "lng": -89.623,
+    "lat": 39.794,
+    "text": "Cook St",
+    "angle": -2
+  },
+  {
+    "lng": -89.628,
+    "lat": 39.831,
+    "text": "Sangamon Ave",
+    "angle": 0
+  },
+  {
+    "lng": -89.695,
+    "lat": 39.8015,
+    "text": "Washington St",
+    "angle": 0
+  },
+  {
+    "lng": -89.678,
+    "lat": 39.7943,
+    "text": "Lawrence Ave",
+    "angle": 0
+  },
+  {
+    "lng": -89.697,
+    "lat": 39.7641,
+    "text": "Wabash Ave",
+    "angle": 0
+  },
+  {
+    "lng": -89.705,
+    "lat": 39.75,
+    "text": "Veterans Pkwy",
+    "angle": -90
+  },
+  {
+    "lng": -89.7154,
+    "lat": 39.775,
+    "text": "Koke Mill Rd",
+    "angle": -90
+  },
+  {
+    "lng": -89.687,
+    "lat": 39.7755,
+    "text": "Chatham Rd",
+    "angle": -90
+  },
+  {
+    "lng": -89.624,
+    "lat": 39.758,
+    "text": "Stevenson Dr",
+    "angle": 0
+  },
+  {
+    "lng": -89.606,
+    "lat": 39.784,
+    "text": "Dirksen Pkwy",
+    "angle": -90
+  },
+  {
+    "lng": -89.62,
+    "lat": 39.802,
+    "text": "Clear Lake Ave",
+    "angle": 0
+  },
+  {
+    "lng": -89.6483,
+    "lat": 39.7715,
+    "text": "6th St",
+    "angle": -90
+  },
+  {
+    "lng": -89.679,
+    "lat": 39.77,
+    "text": "Iles Ave",
+    "angle": 0
+  },
+  {
+    "lng": -89.609,
+    "lat": 39.72,
+    "text": "Lake Springfield",
+    "angle": 18
+  },
+  {
+    "lng": -89.74,
+    "lat": 39.825,
+    "text": "Jefferson St",
+    "angle": 10
+  },
+  {
+    "lng": -89.737,
+    "lat": 39.757,
+    "text": "Wabash Ave",
+    "angle": -19
+  }
+]

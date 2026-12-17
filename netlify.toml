@@ -1,0 +1,17 @@
+[build]
+  base = "v2"
+  command = "npm run build && cp ../admin.html ../gallery.html dist/ && cp -R ../assets ../data dist/"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/screensaver.html"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/screensaver"
+  to = "/"
+  status = 302
