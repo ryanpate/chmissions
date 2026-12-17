@@ -102,29 +102,6 @@ function Gallery({ p, close }: { p: Partner; close: () => void }) {
     </div>
   );
 }
-// Keep a running kiosk current without interrupting visitors or reloading offline.
-if (import.meta.env.PROD && location.protocol === "https:") {
-  let lastTouch = Date.now();
-  for (const event of ["pointerdown", "keydown", "wheel"])
-    window.addEventListener(event, () => {
-      lastTouch = Date.now();
-    });
-  let checked = Date.now();
-  setInterval(async () => {
-    const now = Date.now();
-    if (now - checked < 12 * 3600000 || now - lastTouch < 300000) return;
-    try {
-      const response = await fetch("/", { cache: "no-store" });
-      if (!response.ok) return;
-      const html = await response.text();
-      if (html.includes(new URL(import.meta.url).pathname)) checked = now;
-      else if (html.includes('id="root"') && lastTouch < now) location.reload();
-    } catch {
-      // Keep the current tour running and retry when connected.
-    }
-  }, 60000);
-}
-
 function App() {
   const [view, viewTo] = useState<View>("home"),
     [slide, setSlide] = useState(0),

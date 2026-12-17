@@ -33,3 +33,7 @@ Each round includes 9 local, 3 regional and 15 global partners. A global stop se
 Tap the Springfield label or the Illinois cluster for the city overview. Tap a pin or a directory entry for a closer view and use View story to open its profile. Local partners lists all nine area partners, including Refuge Ranch southeast of Springfield. The road and water layer covers the Springfield area. It was drawn from the [2025 U.S. Census Bureau TIGER/Line files](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2025.html) for Sangamon County. Selected street names are shown for orientation. Verify the partner coordinates before public use.
 
 At city zoom each visible Springfield pin lists its partners by name. Tap a name to focus a partner, then tap the highlighted name or View story to open the profile. Shared pins list the partners separately. The welcome and profile panels fit the entire source photo, with controls outside the image. Use the editor to replace photos that were cropped before upload.
+
+## Touchscreen recovery
+
+On the hosted V2 page, hold the upper left corner for five seconds or press F8, then confirm to open /classic/ on this device. Return to the root URL to retry V2. The switch is local to that browser tab. For a site-wide rollback, restore the last V1 deploy on Netlify and lock publishing until the Git change is reverted or fixed. A running V2 tab checks for the old site every minute. If the browser is frozen, restart it.

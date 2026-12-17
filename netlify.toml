@@ -1,6 +1,12 @@
 [build]
   base = "v2"
-  command = "npm run build && cp ../admin.html ../gallery.html dist/ && cp -R ../assets ../data dist/"
+  command = """
+    set -e
+    npm run build
+    cp -R ../admin.html ../gallery.html ../assets ../data dist/
+    mkdir dist/classic
+    cp -R ../index.html ../screensaver.html ../gallery.html ../assets ../data ../lib ../pages dist/classic/
+  """
   publish = "dist"
 
 [build.environment]
