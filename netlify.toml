@@ -5,7 +5,8 @@
     npm run build
     cp -R ../admin.html ../gallery.html ../assets ../data dist/
     mkdir dist/classic
-    cp -R ../index.html ../screensaver.html ../gallery.html ../assets ../data ../lib ../pages dist/classic/
+    cp -R ../index.html ../screensaver.html ../gallery.html ../assets ../data ../lib dist/classic/
+    node classic-pages.mjs
   """
   publish = "dist"
 

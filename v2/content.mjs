@@ -49,7 +49,11 @@ for (let i = 0; i < missions.length; i += 5)
             doc(".mission-profile-text").text().replace(/\s+/g, " ").trim();
           if (text(old) !== text($))
             console.log("Review story changes for", m.name);
-          fs.writeFileSync("pages/" + m.localFile, html);
+          $("script").remove();
+          fs.writeFileSync(
+            "pages/" + m.localFile,
+            $.html($(".mission-profile-text")),
+          );
         }
         console.log(id, result.info.width, result.info.height);
       } catch (e) {
