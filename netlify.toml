@@ -1,0 +1,24 @@
+[build]
+  base = "v2"
+  command = """
+    set -e
+    npm run build
+    cp -R ../admin.html ../gallery.html ../assets ../data dist/
+    mkdir dist/classic
+    cp -R ../index.html ../screensaver.html ../gallery.html ../assets ../data ../lib dist/classic/
+    node classic-pages.mjs
+  """
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/screensaver.html"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/screensaver"
+  to = "/"
+  status = 302
